@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --motion-instant: 120ms;
+  --motion-fast: 180ms;
+  --motion-base: 260ms;
+  --motion-slow: 420ms;
+  --motion-ambient: 18s;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --stagger-step: 45ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050816;
+    color: #e2e8f0;
+    margin: 0;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.55);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.35);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.5);
+  }
+}
+
+@keyframes orbFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 20px, 0) scale(0.95);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes orbSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbCoreFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.glass-panel {
+  background: rgba(12, 18, 38, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -24px rgba(2, 6, 23, 0.9);
+}
+
+.glass-panel-elevated {
+  background: linear-gradient(180deg, rgba(20, 28, 56, 0.82) 0%, rgba(11, 16, 35, 0.84) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 55px -24px rgba(15, 23, 42, 0.95);
+}
+
+.glass-card-auth {
+  background: linear-gradient(
+    160deg,
+    rgba(22, 31, 62, 0.78) 0%,
+    rgba(10, 15, 34, 0.86) 55%,
+    rgba(13, 19, 42, 0.84) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 32px -20px rgba(34, 211, 238, 0.2),
+    0 26px 64px -22px rgba(2, 6, 23, 0.96);
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.glass-card-auth:hover,
+.glass-card-auth:focus-within {
+  border-color: rgba(34, 211, 238, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 36px -18px rgba(34, 211, 238, 0.26),
+    0 28px 70px -20px rgba(79, 70, 229, 0.45);
+}
+
+.orb-parallax-wrapper {
+  transform: translate3d(var(--orb-x, 0px), var(--orb-y, 0px), 0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.orb-ring-tilt-1 {
+  transform: perspective(900px) rotateX(68deg) rotateY(18deg);
+  box-shadow: 0 0 24px -10px rgba(34, 211, 238, 0.35);
+}
+
+.orb-ring-tilt-2 {
+  transform: perspective(900px) rotateX(64deg) rotateY(-28deg);
+  box-shadow: 0 0 22px -10px rgba(139, 92, 246, 0.35);
+}
+
+.orb-ring-tilt-3 {
+  transform: perspective(900px) rotateX(74deg) rotateY(4deg);
+}
+
+.orb-spin-slow {
+  animation: orbSpinSlow 24s linear infinite;
+}
+
+.orb-spin-medium {
+  animation: orbSpinSlow 16s linear infinite;
+}
+
+.orb-spin-reverse {
+  animation: orbSpinReverse 20s linear infinite;
+}
+
+.orb-core-float {
+  animation: orbCoreFloat 8s ease-in-out infinite;
+}
+
+.glass-card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.glass-card-3d:hover {
+  transform: perspective(1000px) translate3d(0, -4px, 0) rotateX(1.5deg) rotateY(-1deg);
+  border-color: rgba(34, 211, 238, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 22px 45px -20px rgba(79, 70, 229, 0.42);
+}
+
+.btn-glow {
+  background-image: linear-gradient(135deg, #4f46e5 0%, #6366f1 48%, #0ea5e9 100%);
+  background-size: 160% 160%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 26px -10px rgba(99, 102, 241, 0.72);
+  transition:
+    background-position 250ms ease,
+    transform 150ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-glow:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 32px -10px rgba(34, 211, 238, 0.65);
+}
+
+.btn-glow:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.text-gradient-electric {
+  background: linear-gradient(120deg, #f8fafc 0%, #a5b4fc 42%, #22d3ee 82%, #c084fc 100%);
+  background-size: 180% 180%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 14s ease infinite;
+}
+
+.animate-orb-slow {
+  animation: orbFloatSlow 20s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: orbFloatReverse 24s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-twinkle {
+  animation: softPulse 5s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.45) 25%,
+    rgba(51, 65, 85, 0.65) 50%,
+    rgba(30, 41, 59, 0.45) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.6s linear infinite;
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.cyber-grid-fine {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(165, 180, 252, 0.22) 1px, transparent 0);
+  background-size: 46px 46px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .glass-card-3d,
+  .glass-card-3d:hover,
+  .glass-card-auth,
+  .orb-parallax-wrapper,
+  .btn-glow,
+  .btn-glow:active:not(:disabled) {
+    transform: none;
+    transition: none;
+  }
+
+  .text-gradient-electric,
+  .animate-orb-slow,
+  .animate-orb-reverse,
+  .animate-fade-up,
+  .animate-twinkle,
+  .orb-spin-slow,
+  .orb-spin-medium,
+  .orb-spin-reverse,
+  .orb-core-float,
+  .skeleton-shimmer {
+    animation: none;
+  }
+}

@@ -1,0 +1,55 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment secrets
+.env
+.env.*
+*.local
+!.env.example
+
+# SQLite databases, backups, and WAL/SHM sidecar files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.sqlite-backup
+data/
+backend/data/
+backups/
+backend/backups/
+
+# Uploaded documents, vector stores, and generated storage files
+storage/
+backend/storage/
+model_cache/
+backend/model_cache/
+
+# Frontend dependencies, test coverage, and build output
+node_modules/
+frontend/node_modules/
+dist/
+dist-ssr/
+frontend/dist/
+coverage/
+
+# Logs and IDE/OS files
+*.log
+logs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

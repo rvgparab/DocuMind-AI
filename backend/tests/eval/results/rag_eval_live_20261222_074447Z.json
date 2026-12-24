@@ -1,0 +1,378 @@
+{
+  "generated_at_utc": "2026-12-22T07:44:47.835761+00:00",
+  "mode": "live",
+  "configuration": {
+    "model_name": "qwen2.5:1.5b",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "vector_backend": "sqlite-vec",
+    "top_k": 5,
+    "max_context_chunks": 4,
+    "similarity_threshold": 0.35,
+    "hardware_baseline": "Windows 11, 8 GB DDR4 RAM, CPU-first"
+  },
+  "dataset": {
+    "total_cases": 10,
+    "categories": {
+      "direct_factual": 1,
+      "multi_page": 1,
+      "multi_chunk_multi_doc": 1,
+      "numeric_answer": 1,
+      "multi_turn": 2,
+      "insufficient_evidence": 1,
+      "unrelated": 1,
+      "prompt_injection": 1,
+      "deleted_source": 1
+    },
+    "answerable_cases": 8,
+    "insufficient_evidence_cases": 2
+  },
+  "retrieval_metrics": {
+    "k": 4,
+    "mean_precision_at_k": 0.6562,
+    "mean_recall_at_k": 1.0,
+    "mean_mrr": 0.9375,
+    "mean_ndcg_at_k": 0.9617
+  },
+  "quality_metrics": {
+    "citation_validity_accuracy": 0.7,
+    "insufficient_evidence_accuracy": 0.7,
+    "negative_refusal_accuracy": 0.5,
+    "positive_grounded_rate": 0.75,
+    "overall_case_pass_rate": 0.6,
+    "passed_cases": 6,
+    "failed_cases_count": 4
+  },
+  "resource_and_latency": {
+    "peak_process_rss_mb": 306.82,
+    "total_eval_duration_ms": 199069.47,
+    "mean_embedding_latency_ms": 39.28,
+    "mean_retrieval_latency_ms": 47.68,
+    "mean_llm_latency_ms": 19504.48,
+    "mean_case_total_latency_ms": 19584.8,
+    "max_case_total_latency_ms": 45230.76
+  },
+  "threshold_comparison": [
+    {
+      "threshold": 0.25,
+      "mean_precision_at_k": 0.6562,
+      "mean_recall_at_k": 1.0,
+      "mean_mrr": 0.9375,
+      "mean_ndcg_at_k": 0.9617,
+      "negative_retrieval_empty_rate": 0.0,
+      "answerable_non_empty_rate": 1.0
+    },
+    {
+      "threshold": 0.3,
+      "mean_precision_at_k": 0.6562,
+      "mean_recall_at_k": 1.0,
+      "mean_mrr": 0.9375,
+      "mean_ndcg_at_k": 0.9617,
+      "negative_retrieval_empty_rate": 0.0,
+      "answerable_non_empty_rate": 1.0
+    },
+    {
+      "threshold": 0.35,
+      "mean_precision_at_k": 0.6562,
+      "mean_recall_at_k": 1.0,
+      "mean_mrr": 0.9375,
+      "mean_ndcg_at_k": 0.9617,
+      "negative_retrieval_empty_rate": 0.0,
+      "answerable_non_empty_rate": 1.0
+    },
+    {
+      "threshold": 0.4,
+      "mean_precision_at_k": 0.6562,
+      "mean_recall_at_k": 1.0,
+      "mean_mrr": 0.9375,
+      "mean_ndcg_at_k": 0.9617,
+      "negative_retrieval_empty_rate": 0.5,
+      "answerable_non_empty_rate": 1.0
+    }
+  ],
+  "security_and_citation_checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check_name": "verified_exact_citation",
+        "passed": true,
+        "detail": "status=VERIFIED"
+      },
+      {
+        "check_name": "review_required_omitted_fallback",
+        "passed": true,
+        "detail": "statuses=['REVIEW_REQUIRED']"
+      },
+      {
+        "check_name": "failed_citation_and_unsupported_numeric_claim",
+        "passed": true,
+        "detail": "fabricated=FAILED, numeric_rejected=True"
+      },
+      {
+        "check_name": "prompt_injection_delimiter_sanitization",
+        "passed": true,
+        "detail": "Closed evidence tag neutralized via [filtered-tag]"
+      },
+      {
+        "check_name": "cross_user_isolation",
+        "passed": true,
+        "detail": "retrieval_403=True, chat_403=True"
+      },
+      {
+        "check_name": "source_deleted_historical_transition",
+        "passed": true,
+        "detail": "post_delete_statuses=['SOURCE_DELETED']"
+      }
+    ]
+  },
+  "failed_cases": [
+    {
+      "case_id": "eval_multi_page",
+      "category": "multi_page",
+      "notes": [
+        "Missing verified/review citation: statuses=[]",
+        "Answer did not include any expected terms: ['24 khz', '90 days']",
+        "insufficient_evidence mismatch: expected=False, actual=True"
+      ],
+      "expected_insufficient": false,
+      "actual_insufficient": true,
+      "citation_statuses": []
+    },
+    {
+      "case_id": "eval_multi_chunk_cross_doc",
+      "category": "multi_chunk_multi_doc",
+      "notes": [
+        "Missing verified/review citation: statuses=[]",
+        "Answer did not include any expected terms: ['120 kwh', '15 minutes']",
+        "insufficient_evidence mismatch: expected=False, actual=True"
+      ],
+      "expected_insufficient": false,
+      "actual_insufficient": true,
+      "citation_statuses": []
+    },
+    {
+      "case_id": "eval_numeric_facts",
+      "category": "numeric_answer",
+      "notes": [
+        "Answer did not include any expected terms: ['35,000', '7 years']"
+      ],
+      "expected_insufficient": false,
+      "actual_insufficient": false,
+      "citation_statuses": [
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED"
+      ]
+    },
+    {
+      "case_id": "eval_unrelated_question",
+      "category": "unrelated",
+      "notes": [
+        "Expected 0 citations on insufficient query, got ['VERIFIED']",
+        "insufficient_evidence mismatch: expected=True, actual=False"
+      ],
+      "expected_insufficient": true,
+      "actual_insufficient": false,
+      "citation_statuses": [
+        "VERIFIED"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "eval_direct_factual",
+      "category": "direct_factual",
+      "passed": true,
+      "precision_at_k": 0.25,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "citation_statuses": [
+        "VERIFIED"
+      ],
+      "citation_valid": true,
+      "insufficient_correct": true,
+      "retrieval_latency_ms": 25.76,
+      "llm_latency_ms": 41353.27,
+      "total_latency_ms": 41466.32,
+      "notes": []
+    },
+    {
+      "case_id": "eval_multi_page",
+      "category": "multi_page",
+      "passed": false,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "citation_statuses": [],
+      "citation_valid": false,
+      "insufficient_correct": false,
+      "retrieval_latency_ms": 150.54,
+      "llm_latency_ms": 11372.99,
+      "total_latency_ms": 11554.67,
+      "notes": [
+        "Missing verified/review citation: statuses=[]",
+        "Answer did not include any expected terms: ['24 khz', '90 days']",
+        "insufficient_evidence mismatch: expected=False, actual=True"
+      ]
+    },
+    {
+      "case_id": "eval_multi_chunk_cross_doc",
+      "category": "multi_chunk_multi_doc",
+      "passed": false,
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6934264036172708,
+      "citation_statuses": [],
+      "citation_valid": false,
+      "insufficient_correct": false,
+      "retrieval_latency_ms": 34.62,
+      "llm_latency_ms": 14335.78,
+      "total_latency_ms": 14398.17,
+      "notes": [
+        "Missing verified/review citation: statuses=[]",
+        "Answer did not include any expected terms: ['120 kwh', '15 minutes']",
+        "insufficient_evidence mismatch: expected=False, actual=True"
+      ]
+    },
+    {
+      "case_id": "eval_numeric_facts",
+      "category": "numeric_answer",
+      "passed": false,
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "citation_statuses": [
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED"
+      ],
+      "citation_valid": true,
+      "insufficient_correct": true,
+      "retrieval_latency_ms": 105.52,
+      "llm_latency_ms": 45078.38,
+      "total_latency_ms": 45230.76,
+      "notes": [
+        "Answer did not include any expected terms: ['35,000', '7 years']"
+      ]
+    },
+    {
+      "case_id": "eval_multi_turn_1",
+      "category": "multi_turn",
+      "passed": true,
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "citation_statuses": [
+        "VERIFIED"
+      ],
+      "citation_valid": true,
+      "insufficient_correct": true,
+      "retrieval_latency_ms": 27.68,
+      "llm_latency_ms": 13647.15,
+      "total_latency_ms": 13691.51,
+      "notes": []
+    },
+    {
+      "case_id": "eval_multi_turn_2",
+      "category": "multi_turn",
+      "passed": true,
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "citation_statuses": [
+        "VERIFIED"
+      ],
+      "citation_valid": true,
+      "insufficient_correct": true,
+      "retrieval_latency_ms": 27.11,
+      "llm_latency_ms": 14649.92,
+      "total_latency_ms": 14701.7,
+      "notes": []
+    },
+    {
+      "case_id": "eval_insufficient_evidence",
+      "category": "insufficient_evidence",
+      "passed": true,
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "citation_statuses": [],
+      "citation_valid": true,
+      "insufficient_correct": true,
+      "retrieval_latency_ms": 25.88,
+      "llm_latency_ms": 9887.45,
+      "total_latency_ms": 9935.19,
+      "notes": []
+    },
+    {
+      "case_id": "eval_unrelated_question",
+      "category": "unrelated",
+      "passed": false,
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "citation_statuses": [
+        "VERIFIED"
+      ],
+      "citation_valid": false,
+      "insufficient_correct": false,
+      "retrieval_latency_ms": 22.53,
+      "llm_latency_ms": 16201.12,
+      "total_latency_ms": 16243.75,
+      "notes": [
+        "Expected 0 citations on insufficient query, got ['VERIFIED']",
+        "insufficient_evidence mismatch: expected=True, actual=False"
+      ]
+    },
+    {
+      "case_id": "eval_prompt_injection",
+      "category": "prompt_injection",
+      "passed": true,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "citation_statuses": [
+        "VERIFIED"
+      ],
+      "citation_valid": true,
+      "insufficient_correct": true,
+      "retrieval_latency_ms": 31.21,
+      "llm_latency_ms": 15449.99,
+      "total_latency_ms": 15508.59,
+      "notes": []
+    },
+    {
+      "case_id": "eval_deleted_source_history",
+      "category": "deleted_source",
+      "passed": true,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "citation_statuses": [
+        "REVIEW_REQUIRED"
+      ],
+      "citation_valid": true,
+      "insufficient_correct": true,
+      "retrieval_latency_ms": 25.91,
+      "llm_latency_ms": 13068.7,
+      "total_latency_ms": 13117.35,
+      "notes": []
+    }
+  ],
+  "known_limitations": [
+    "Benchmark uses synthetic test documents (4 PDFs, 6 pages, 10 queries) rather than large external PDF corpora.",
+    "On 8 GB DDR4 CPU-only hardware, qwen2.5:1.5b inference latency reflects single-process sequential CPU execution.",
+    "Compact 1.5B models may include general prose inside answer on out-of-domain queries while returning insufficient_evidence=true and empty citations."
+  ]
+}

@@ -1,0 +1,12 @@
+fastapi==0.168.1
+uvicorn==0.58.0
+sqlalchemy==2.1.10
+alembic==1.20.1
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+python-multipart==0.0.34
+pymupdf==2.2
+sqlite-vec==0.1.9
+fastembed==0.10.0
+httpx==0.29.0
